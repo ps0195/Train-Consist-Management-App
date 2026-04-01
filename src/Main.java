@@ -1,28 +1,21 @@
-import java.util.ArrayList;
+import java.util.HashSet;
 
 public class TrainApp {
     public static void main(String[] args) {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // Create ArrayList
-        ArrayList<String> bogies = new ArrayList<>();
+        // Create HashSet for unique bogie IDs
+        HashSet<String> bogieIds = new HashSet<>();
 
-        // Add bogies
-        bogies.add("Sleeper");
-        bogies.add("AC Chair");
-        bogies.add("First Class");
+        // Add bogie IDs (including duplicates)
+        bogieIds.add("B1");
+        bogieIds.add("B2");
+        bogieIds.add("B3");
+        bogieIds.add("B2"); // duplicate
+        bogieIds.add("B1"); // duplicate
 
-        // Display list after insertion
-        System.out.println("Bogies after adding: " + bogies);
-
-        // Remove a bogie
-        bogies.remove("AC Chair");
-
-        // Check if Sleeper exists
-        System.out.println("Sleeper exists: " + bogies.contains("Sleeper"));
-
-        // Display final list
-        System.out.println("Final bogies: " + bogies);
+        // Display unique bogie IDs
+        System.out.println("Unique bogie IDs: " + bogieIds);
     }
 }
