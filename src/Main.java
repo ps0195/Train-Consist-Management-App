@@ -1,28 +1,24 @@
-import java.util.LinkedList;
+import java.util.LinkedHashSet;
 
-public class TrainApp {
+public class TrainFormation {
     public static void main(String[] args) {
 
-        System.out.println("=== Train Consist Management App ===");
-
-        // Create LinkedList
-        LinkedList<String> train = new LinkedList<>();
+        // Create LinkedHashSet
+        LinkedHashSet<String> train = new LinkedHashSet<>();
 
         // Add bogies
         train.add("Engine");
         train.add("Sleeper");
-        train.add("AC");
         train.add("Cargo");
         train.add("Guard");
 
-        // Insert Pantry Car at position 2
-        train.add(2, "Pantry Car");
+        // محاولة إضافة مكرر
+        train.add("Sleeper"); // Duplicate (ignored automatically)
 
-        // Remove first and last bogie
-        train.removeFirst();
-        train.removeLast();
-
-        // Display final train consist
-        System.out.println("Final train consist: " + train);
+        // Print final formation
+        System.out.println("Train Formation:");
+        for (String bogie : train) {
+            System.out.println(bogie);
+        }
     }
 }
