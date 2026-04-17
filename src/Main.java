@@ -1,24 +1,18 @@
 import java.util.*;
-import java.util.stream.*;
 
 class Bogie {
     String name;
-    String type;
+    int capacity;
 
     // Constructor
-    Bogie(String name, String type) {
+    Bogie(String name, int capacity) {
         this.name = name;
-        this.type = type;
+        this.capacity = capacity;
     }
 
-    // Getter for type
-    public String getType() {
-        return type;
-    }
-
-    // toString for printing
-    public String toString() {
-        return name;
+    // Getter
+    public int getCapacity() {
+        return capacity;
     }
 }
 
@@ -27,22 +21,19 @@ public class Main {
 
         // Step 1: Create list of bogies
         List<Bogie> bogies = Arrays.asList(
-                new Bogie("B1", "AC"),
-                new Bogie("B2", "Non-AC"),
-                new Bogie("B3", "AC"),
-                new Bogie("B4", "Sleeper"),
-                new Bogie("B5", "Sleeper")
+                new Bogie("B1", 72),
+                new Bogie("B2", 64),
+                new Bogie("B3", 72),
+                new Bogie("B4", 80)
         );
 
-        // Step 2 & 3: Convert to stream and apply groupingBy
-        Map<String, List<Bogie>> groupedBogies =
-                bogies.stream()
-                        .collect(Collectors.groupingBy(b -> b.getType()));
+        // Step 2,3,4: Stream -> map -> reduce
+        int totalCapacity = bogies.stream()
+                .map(b -> b.getCapacity())   // extract capacity
+                .reduce(0, Integer::sum);   // sum all values
 
-        // Step 4 & 5: Print grouped result
-        groupedBogies.forEach((type, list) -> {
-            System.out.println(type + " -> " + list);
-        });
+        // Step 5: Display result
+        System.out.println("Total Seating Capacity: " + totalCapacity);
 
         // Program continues...
     }
