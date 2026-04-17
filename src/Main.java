@@ -1,39 +1,50 @@
-// Custom Exception
-class InvalidCapacityException extends Exception {
-    public InvalidCapacityException(String message) {
+// Custom Runtime Exception
+class CargoSafetyException extends RuntimeException {
+    public CargoSafetyException(String message) {
         super(message);
     }
 }
 
 // Bogie class
 class Bogie {
-    String name;
-    int capacity;
+    String shape;
+    String cargo;
 
-    // Constructor with validation
-    Bogie(String name, int capacity) throws InvalidCapacityException {
-        if (capacity <= 0) {
-            throw new InvalidCapacityException("Invalid capacity for " + name);
+    Bogie(String shape) {
+        this.shape = shape;
+    }
+
+    // Method to assign cargo safely
+    void assignCargo(String cargo) {
+        try {
+            // Rule: Rectangular bogie cannot carry Petroleum
+            if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
+                throw new CargoSafetyException("Unsafe cargo: Petroleum cannot be assigned to Rectangular bogie");
+            }
+
+            this.cargo = cargo;
+            System.out.println("Cargo assigned: " + cargo + " to " + shape + " bogie");
+
+        } catch (CargoSafetyException e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("Cargo assignment process completed.\n");
         }
-        this.name = name;
-        this.capacity = capacity;
     }
 }
 
 public class Main {
     public static void main(String[] args) {
 
-        try {
-            // Valid bogie
-            Bogie b1 = new Bogie("Sleeper", 72);
-            System.out.println(b1.name + " created with capacity " + b1.capacity);
+        // Create bogies
+        Bogie b1 = new Bogie("Cylindrical");
+        Bogie b2 = new Bogie("Rectangular");
 
-            // Invalid bogie
-            Bogie b2 = new Bogie("AC Chair", 0); // will throw exception
-            System.out.println(b2.name + " created with capacity " + b2.capacity);
+        // Assign cargo
+        b1.assignCargo("Petroleum");   // valid
+        b2.assignCargo("Petroleum");   // invalid, will trigger exception
 
-        } catch (InvalidCapacityException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
+        // Program continues
+        System.out.println("Program continues safely...");
     }
 }
