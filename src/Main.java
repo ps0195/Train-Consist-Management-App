@@ -1,44 +1,38 @@
-import java.util.regex.*;
-import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.List;
+
+// Bogie class
+class Bogie {
+    String type;
+    String cargo;
+
+    Bogie(String type, String cargo) {
+        this.type = type;
+        this.cargo = cargo;
+    }
+}
 
 public class Main {
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        // Create list of goods bogies
+        List<Bogie> bogies = new ArrayList<>();
 
-        // Step 1: User input
-        System.out.print("Enter Train ID (format TRN-1234): ");
-        String trainId = sc.nextLine();
+        bogies.add(new Bogie("Cylindrical", "Petroleum"));
+        bogies.add(new Bogie("Box", "Coal"));
+        bogies.add(new Bogie("Flat", "Steel"));
 
-        System.out.print("Enter Cargo Code (format PET-AB): ");
-        String cargoCode = sc.nextLine();
+        // Validate safety rules using allMatch()
+        boolean isSafe = bogies.stream().allMatch(b ->
+                (!b.type.equals("Cylindrical")) ||
+                        (b.type.equals("Cylindrical") && b.cargo.equals("Petroleum"))
+        );
 
-        // Step 2: Define regex patterns
-        String trainRegex = "TRN-\\d{4}";
-        String cargoRegex = "PET-[A-Z]{2}";
-
-        // Step 3: Compile patterns
-        Pattern trainPattern = Pattern.compile(trainRegex);
-        Pattern cargoPattern = Pattern.compile(cargoRegex);
-
-        // Step 4: Create matchers
-        Matcher trainMatcher = trainPattern.matcher(trainId);
-        Matcher cargoMatcher = cargoPattern.matcher(cargoCode);
-
-        // Step 5: Validate using matches()
-        if (trainMatcher.matches()) {
-            System.out.println("Train ID is valid");
+        // Display result
+        if (isSafe) {
+            System.out.println("Train is SAFE");
         } else {
-            System.out.println("Invalid Train ID!");
+            System.out.println("Train is NOT SAFE");
         }
-
-        if (cargoMatcher.matches()) {
-            System.out.println("Cargo Code is valid");
-        } else {
-            System.out.println("Invalid Cargo Code!");
-        }
-
-        // Program continues...
-        sc.close();
     }
 }
